@@ -1,0 +1,315 @@
+/* =========================================
+   1. VARIÁVEIS DE CORES & TEMA
+========================================= */
+:root {
+  --cor-laranja-claro: #ffb56b;
+  --cor-laranja: #ff8b42;
+  --cor-marrom: #8a5a44;
+  --cor-roxo: #382246;
+  --cor-azul-escuro: #1a2035;
+  --cor-azul-medio: #204e7a;
+  --cor-lilas: #6272e0;
+
+  --bg-fundo: var(--cor-azul-escuro); 
+  --bg-painel: rgba(56, 34, 70, 0.4); 
+  --cor-texto: #ffffff; 
+  --cor-borda: rgba(98, 114, 224, 0.3); 
+  --sombra: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.tema-escuro {
+  --bg-fundo: linear-gradient(135deg, var(--cor-azul-escuro) 0%, var(--cor-roxo) 50%, var(--cor-marrom) 100%);
+  
+  --bg-painel: rgba(26, 32, 53, 0.6);
+  --cor-texto: #ffffff;
+  --cor-borda: rgba(255, 255, 255, 0.15);
+  --sombra: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   2. CONFIGURAÇÕES GERAIS
+========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--cor-texto);
+  min-height: 100vh;
+  margin: 0;
+  
+  background-image: linear-gradient(rgba(26, 32, 53, 0.7), rgba(56, 34, 70, 0.8)), url('./assets/outer-wilds-4k.png');
+  
+  background-size: cover; 
+  background-position: center; 
+  background-attachment: fixed; 
+}
+
+.container {
+  min-height: 100vh;
+  position: relative;
+}
+
+.painel-vidro {
+  background: var(--bg-painel);
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px; 
+  box-shadow: var(--sombra);
+  transition: all 0.3s ease;
+}
+
+.btn-tema {
+  background: var(--cor-laranja);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-tema:hover {
+  background: var(--cor-laranja-claro);
+}
+
+/* =========================================
+   3. LAYOUT PRINCIPAL
+========================================= */
+.layout-principal {
+  display: flex;
+  gap: 30px;
+  padding: 80px 40px 40px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   4. SIDEBAR (ESQUERDA)
+========================================= */
+.sidebar {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+}
+
+.foto-perfil {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.2);
+  border: 2px dashed var(--cor-borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--cor-texto);
+  opacity: 0.8;
+}
+
+.sidebar h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 10px;
+  letter-spacing: -0.5px;
+}
+
+.sidebar p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.imagem-decorativa {
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5)), url('sua-imagem-fogueira.jpg') center/cover;
+  background-color: var(--cor-roxo); 
+  display: flex;
+  align-items: flex-end;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* =========================================
+   5. CONTEÚDO DIREITO
+========================================= */
+.conteudo-direito {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.navegacao {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.btn-pilula {
+  flex: 1;
+  background: var(--bg-painel);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 50px;
+  padding: 15px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-pilula.ativo {
+  background: var(--cor-laranja);
+  color: #000; 
+  border-color: var(--cor-laranja);
+  box-shadow: 0 0 15px rgba(255, 139, 66, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-pilula:hover:not(.ativo) {
+  background: var(--cor-lilas);
+  color: #fff;
+}
+
+.grade-projetos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-projeto {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-projeto:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-laranja-claro);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.texto-grande {
+  min-height: 200px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.contato-info {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.card-projeto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-projeto h3 {
+  font-size: 18px;
+  color: var(--cor-laranja-claro);
+}
+
+.card-projeto p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.rodape {
+  margin: 0 auto 40px auto;
+  max-width: 1200px;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.foto-perfil {
+  width: 100%;
+  aspect-ratio: 1 / 1; 
+  border-radius: 12px;
+  border: 4px solid var(--cor-borda); 
+  overflow: hidden; 
+  display: flex;
+  background: transparent;
+}
+
+.img-perfil {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* Estilos para a nova aba de Habilidades */
+.titulo-secao {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Grid configurado para alinhar vários cards pequenos, como na sua imagem */
+.grade-habilidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px;
+}
+
+.card-habilidade {
+  background: rgba(20, 24, 39, 0.8); /* Fundo escuro igual da imagem */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.card-habilidade:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-laranja-claro);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.icone-habilidade {
+  color: #d1d5db; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-habilidade p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
